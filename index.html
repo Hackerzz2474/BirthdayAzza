@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Manja!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      padding: 1rem;
+      background: linear-gradient(135deg, #a0522d, #d2691e, #f4a460);
+      background-attachment: fixed;
+      background-size: cover;
+      background-image:
+        radial-gradient(circle, rgba(255, 182, 193, 0.3) 2px, transparent 2px),
+        linear-gradient(135deg, #a0522d, #d2691e, #f4a460);
+      background-size: 40px 40px, cover;
+    }
+    h1 {
+      color: transparent;
+      font-family: 'Dancing Script', cursive;
+      font-size: 4rem;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+      margin-bottom: 1.5rem;
+      text-align: center;
+      line-height: 1.2;
+      background-image: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .cake-container {
+      position: relative;
+      width: 50vw;
+      max-width: 280px;
+      height: 60vw;
+      max-height: 320px;
+      animation: bounce 3s ease-in-out infinite;
+    }
+    .cake { width: 100%; height: 100%; position: relative; overflow: visible; }
+    .cake-layer1 {
+      width: 100%; height: 35%; background: linear-gradient(#ffcccc, #ff9999);
+      border-radius: 15px; position: absolute; bottom: 0; left: 0;
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+    }
+    .cake-layer2 {
+      width: 85%; height: 25%; background: linear-gradient(#ffdddd, #ffbbbb);
+      border-radius: 15px; position: absolute; bottom: 35%; left: 7.5%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .cake-layer3 {
+      width: 70%; height: 20%; background: linear-gradient(#ffe6e6, #ffcccc);
+      border-radius: 15px; position: absolute; bottom: 60%; left: 15%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      display: flex; justify-content: center; align-items: flex-end;
+      gap: 12px; padding-bottom: 5px;
+    }
+    .candle {
+      width: 8px; height: 40px; background: linear-gradient(#fff, #f0f0f0);
+      border-radius: 3px; position: relative;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    .flame {
+      width: 12px; height: 18px; background: linear-gradient(#ff4500, #ffff00);
+      border-radius: 50%; position: absolute; top: -18px; left: -2px;
+      animation: flicker 0.4s ease-in-out infinite;
+    }
+    .frosting {
+      width: 90%; height: 10%; background: rgba(255, 255, 255, 0.8);
+      border-radius: 10px; position: absolute; bottom: 35%; left: 5%; opacity: 0.9;
+    }
+    .sprinkles {
+      position: absolute; width: 5px; height: 5px; background: #ffd700;
+      border-radius: 50%; top: 25%; left: 20%;
+    }
+    .sprinkles:nth-child(2) { background: #00ffcc; left: 50%; top: 20%; }
+    .sprinkles:nth-child(3) { background: #ff4500; left: 70%; top: 30%; }
+    .sprinkles:nth-child(4) { background: #9932cc; left: 30%; top: 50%; }
+    .confetti {
+      position: absolute; width: 8px; height: 8px; background: #ffd700;
+      border-radius: 50%; animation: fall 5s linear infinite; z-index: -1;
+    }
+    .confetti:nth-child(2) { background: #ff69b4; animation-delay: 0.5s; left: 15%; }
+    .confetti:nth-child(3) { background: #00ffcc; animation-delay: 1s; left: 30%; }
+    .confetti:nth-child(4) { background: #ff4500; animation-delay: 1.5s; left: 45%; }
+    .confetti:nth-child(5) { background: #9932cc; animation-delay: 2s; left: 60%; }
+    .confetti:nth-child(6) { background: #ff99cc; animation-delay: 2.5s; left: 75%; }
+    .confetti:nth-child(7) { background: #cc99ff; animation-delay: 3s; left: 90%; }
+    .message-card {
+      background: rgba(255, 255, 255, 0.95); border-radius: 20px;
+      padding: 1.5rem; max-width: 90%; width: 400px; margin: 2rem 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); text-align: center;
+      color: #333; font-size: 1rem; line-height: 1.6; z-index: 1;
+      border: 2px dashed #8B4513;
+      background-image: radial-gradient(circle, rgba(139, 69, 19, 0.1) 2px, transparent 2px);
+      background-size: 30px 30px; position: relative; overflow: hidden;
+    }
+    .message-card::before {
+      content: "♥"; position: absolute; top: -10px; left: -10px;
+      font-size: 1.5rem; color: #ff69b4; opacity: 0.7;
+    }
+    .message-card::after {
+      content: "★"; position: absolute; top: -10px; right: -10px;
+      font-size: 1.5rem; color: #ffd700; opacity: 0.7;
+    }
+    .message-card strong {
+      color: transparent;
+      background-image: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet);
+      -webkit-background-clip: text; background-clip: text;
+      font-family: 'Dancing Script', cursive; font-size: 1.4rem;
+    }
+    .message-card p {
+      margin: 0.6rem 0; color: #333;
+      text-shadow: 1px 1px 2px rgba(255,0,0,0.3),
+                   1px 1px 2px rgba(255,165,0,0.3),
+                   1px 1px 2px rgba(255,255,0,0.3),
+                   1px 1px 2px rgba(0,128,0,0.3),
+                   1px 1px 2px rgba(0,0,255,0.3),
+                   1px 1px 2px rgba(75,0,130,0.3),
+                   1px 1px 2px rgba(238,130,238,0.3);
+    }
+    @keyframes bounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);} }
+    @keyframes flicker { 0%,100%{transform:scaleY(1);opacity:1;}50%{transform:scaleY(1.2);opacity:0.7;} }
+    @keyframes fall { 0%{transform:translateY(-100vh) rotate(0);}100%{transform:translateY(100vh) rotate(1080deg);} }
+    @media (max-width:600px){
+      h1{font-size:2.5rem;}
+      .cake-container{width:70vw;height:80vw;max-width:200px;max-height:240px;}
+      .message-card{width:85%;font-size:0.9rem;padding:1rem;}
+      .message-card strong{font-size:1.2rem;}
+      .sprinkles,.confetti{width:6px;height:6px;}
+      .candle{width:6px;height:30px;}
+    }
+    @media (max-width:400px){
+      h1{font-size:2rem;}
+      .cake-container{width:80vw;height:90vw;max-width:180px;max-height:210px;}
+      .message-card{font-size:0.8rem;padding:0.8rem;}
+      .candle{width:6px;height:25px;}
+      .message-card::before,.message-card::after{font-size:1.2rem;}
+    }
+
+    /* Splash Screen */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(160,82,45,0.98), rgba(210,105,30,0.98));
+      color: #fff;
+      font-family: 'Dancing Script', cursive;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #splash .splash-inner { max-width: 92%; }
+    #splash h2 { font-size: clamp(20px, 6vw, 32px); margin: 0; }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* Slideshow */
+.slideshow-container {
+  position: relative;
+  max-width: 90%;
+  margin: 1.5rem auto;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  height: 250px; /* fixed height for all slides */
+}
+
+.slides {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  /* crop images neatly */
+  border-radius: 20px;
+}
+    .fade { animation: fadeEffect 1s ease-in-out; }
+    @keyframes fadeEffect { from {opacity: 0.4;} to {opacity: 1;} }
+  </style>
+</head>
+<body>
+  
+  <script src="js/bgm.js"></script>
+  
+  <!-- Splash Screen -->
+  <div id="splash">
+    <div class="splash-inner">
+      <h2>🎉 Click for Surprise 🎂</h2>
+    </div>
+  </div>
+
+  <audio id="bgm" src="audio/Lovers.mp3" loop></audio>
+
+  <h1>Happy Birthday, Manja!</h1>
+  <div class="cake-container">
+    <div class="cake">
+      <div class="cake-layer1"></div>
+      <div class="cake-layer2"></div>
+      <div class="cake-layer3">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <div class="frosting"></div>
+      <div class="sprinkles"></div>
+      <div class="sprinkles"></div>
+      <div class="sprinkles"></div>
+      <div class="sprinkles"></div>
+    </div>
+  </div>
+
+  <!-- Slideshow -->
+  <div class="slideshow-container">
+    <div class="slides fade"><img src="img/1.jpeg" alt="Slide 1"></div>
+    <div class="slides fade"><img src="img/2.jpeg" alt="Slide 2"></div>
+    <div class="slides fade"><img src="img/3.jpeg" alt="Slide 3"></div>
+    <div class="slides fade"><img src="img/4.jpeg" alt="Slide 4"></div>
+    <div class="slides fade"><img src="img/5.jpeg" alt="Slide 5"></div>
+    <div class="slides fade"><img src="img/6.jpeg" alt="Slide 6"></div>
+    <div class="slides fade"><img src="img/7.jpeg" alt="Slide 7"></div>
+    <div class="slides fade"><img src="img/8.jpeg" alt="Slide 8"></div>
+  </div>
+
+  <!-- Confetti -->
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+
+  <!-- Message -->
+  <div class="message-card">
+    <p><strong>To:</strong> Nur Alya Azzariza binti Azahar</p>
+    <p><strong>From:</strong> Amreen Hakim bin Awang</p>
+    <p><strong>Title:</strong> *Birthday Yall*</p>
+    <p>Dear Azzariza,</p>
+    <p>So basically, harini birthday awak kan, so before I wish, I just nak cakap yang ni bukan ChatGPT hihi.</p>
+    <p>First of all, I would like to say <strong>Happy Birthday</strong> to the most amazing girl... my one and only Azzariza aka Yaya Gediks ❤️🤎❤️🤎. May your day be filled with love and joy, especially from me and your family 🤎❤️. May you find your true love (me) and your dream man (me) 😙❤️. Thank you for being my favorite person, hehe, mwuah ❤️🤎. Enjoy your special day 😝❤️.</p>
+    <p><strong>Your talking stage man,</strong><br>Amreen Double-Chin</p>
+  </div>
+
+  <script>
+    const splash = document.getElementById('splash');
+    const bgm = document.getElementById('bgm');
+
+    function startSurprise() {
+      splash.classList.add('hide');
+      bgm.play().catch(err => {
+        console.log("Autoplay blocked:", err);
+      });
+    }
+
+    splash.addEventListener('click', startSurprise);
+    splash.addEventListener('touchstart', startSurprise);
+
+    // Slideshow
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slides");
+
+    function showSlides() {
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) { slideIndex = 1; }
+      slides[slideIndex-1].style.display = "block";
+      setTimeout(showSlides, 2000); // 2 sec per slide
+    }
+    showSlides();
+  </script>
+</body>
+</html>
